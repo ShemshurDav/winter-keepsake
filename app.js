@@ -17,9 +17,10 @@ $('share').onclick=async()=>{
  if(navigator.share){try{await navigator.share({title:document.title,url:location.href});return}catch(err){if(err.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(location.href);flash('Ссылка скопирована')}catch{prompt('Скопируйте полную ссылку',location.href)}
 };
+const edition=$('edition').textContent.trim();
 const files={main:'winter.bin',scene:'all.bin',faces:'close.bin'};
 async function load(id,key){
- const r=await fetch(files[id],{cache:'no-cache',referrerPolicy:'no-referrer'});
+ const r=await fetch(files[id]+'?v='+encodeURIComponent(edition),{cache:'no-cache',referrerPolicy:'no-referrer'});
  if(!r.ok)throw Error('fetch');
  const bytes=Number(r.headers.get('content-length')),reader=r.body.getReader(),blocks=[];
  let loaded=0;
