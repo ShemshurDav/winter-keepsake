@@ -96,8 +96,13 @@ async function init(){
  }
  function preset(head,animate=true){
   face=head;mode=head?'faces':'scene';select(head);
-  const target=head?new T.Vector3(.02187,.16605,.01296):new T.Vector3(0,.095,0);
-  const height=head?Math.max(.052,.058/camera.aspect):Math.max(.211,.18/camera.aspect);
+  const target=head?new T.Vector3(.02187,.16605,.01296):new T.Vector3(0,.089,0);
+  // Only reserve a margin for the initial framing. Panning uses the full viewport.
+  const h=canvas.clientHeight;
+  const corner=matchMedia('(max-height:500px) and (orientation:landscape)').matches;
+  const margin=corner?0:Math.max(h-document.querySelector('footer').getBoundingClientRect().top,document.querySelector('header').getBoundingClientRect().bottom);
+  const fraction=Math.max(.55,1-2*margin/Math.max(h,1));
+  const height=head?Math.max(.052/fraction,.058/camera.aspect):Math.max(.211/fraction,.163/camera.aspect);
   const distance=height*.5/Math.tan(camera.fov*Math.PI/360);
   const v=new T.Vector3(0,head?.001:.073,1).normalize().multiplyScalar(distance).add(target);
   if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches){
