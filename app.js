@@ -96,8 +96,8 @@ async function init(){
  }
  function preset(head,animate=true){
   face=head;mode=head?'faces':'scene';select(head);
-  const target=head?new T.Vector3(.0278,.211,.009):new T.Vector3(0,.118,0);
-  const height=head?Math.max(.061,.074/camera.aspect):Math.max(.26,.223/camera.aspect);
+  const target=head?new T.Vector3(.027,.205,.016):new T.Vector3(0,.118,0);
+  const height=head?Math.max(.064,.071/camera.aspect):Math.max(.26,.223/camera.aspect);
   const distance=height*.5/Math.tan(camera.fov*Math.PI/360);
   const v=new T.Vector3(0,head?.001:.073,1).normalize().multiplyScalar(distance).add(target);
   if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches){
