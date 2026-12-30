@@ -61,7 +61,7 @@ async function init(){
  const controls=new OrbitControls(camera,canvas);
  controls.enableDamping=true;controls.dampingFactor=.15;controls.screenSpacePanning=true;
  controls.minDistance=.048;controls.maxDistance=2.8;controls.zoomSpeed=1.08;controls.rotateSpeed=.69;
- controls.zoomToCursor=true;controls.target.set(0,.118,0);controls.update();
+ controls.zoomToCursor=true;controls.target.set(0,.095,0);controls.update();
  const zip=await load('main',key);
  const source=new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'));
  const buf=await new Response(source).arrayBuffer();
@@ -96,8 +96,8 @@ async function init(){
  }
  function preset(head,animate=true){
   face=head;mode=head?'faces':'scene';select(head);
-  const target=head?new T.Vector3(.027,.205,.016):new T.Vector3(0,.118,0);
-  const height=head?Math.max(.064,.071/camera.aspect):Math.max(.26,.223/camera.aspect);
+  const target=head?new T.Vector3(.02187,.16605,.01296):new T.Vector3(0,.095,0);
+  const height=head?Math.max(.052,.058/camera.aspect):Math.max(.211,.18/camera.aspect);
   const distance=height*.5/Math.tan(camera.fov*Math.PI/360);
   const v=new T.Vector3(0,head?.001:.073,1).normalize().multiplyScalar(distance).add(target);
   if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches){
