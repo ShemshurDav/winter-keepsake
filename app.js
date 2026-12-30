@@ -70,7 +70,7 @@ async function init(){
  const materials=[];
  model.traverse(o=>{
   if(!o.isMesh)return;
-  const m=new T.MeshStandardMaterial({vertexColors:true,metalness:o.name==='Star'?.53:.01,roughness:o.name==='Star'?.35:.78});
+  const m=new T.MeshStandardMaterial({vertexColors:false,color:0xeee9df,metalness:o.name==='Star'?.53:.01,roughness:o.name==='Star'?.35:.78});
   o.material=m;materials.push(m);
  });
  const hemi=new T.HemisphereLight(0xfff9f4,0xc0ad9b,1.77);scene.add(hemi);
@@ -78,7 +78,7 @@ async function init(){
  light(0xfff2db,2.1,-3,5,4);light(0xffe2b2,2.25,2,3,-4);light(0xf1f5ff,.89,4,1,2);
  const shadow=new T.Mesh(new T.PlaneGeometry(.31,.201),new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;void main(){vec2 p=(v-.5)*2.;gl_FragColor=vec4(.009,.015,.013,.59*(1.-smoothstep(.38,1.,length(p))));}'}));
  shadow.rotation.x=-Math.PI*.5;shadow.position.y=-.0002;scene.add(shadow);
- let face=false,color=true,tween=null,raf=0,mode='scene';
+ let face=false,color=false,tween=null,raf=0,mode='scene';
  const aim=new T.Vector3(),vec=new T.Vector3();
  function request(){if(!raf)raf=requestAnimationFrame(paint)}
  function paint(time){
@@ -123,7 +123,7 @@ async function init(){
  $('paint').onclick=()=>{
   color=!color;pressed('paint',color);
   for(const mat of materials){mat.vertexColors=color;mat.color.set(color?0xffffff:0xeee9df);mat.needsUpdate=true}
-  $('paint').querySelector('span').textContent=color?'Роспись':'Без цвета';
+  $('paint').querySelector('span').textContent=color?'Без цвета':'Роспись';
   flash(color?'Роспись включена':'Белый пластик');request()
  };
  canvas.ondblclick=()=>preset(!face);
